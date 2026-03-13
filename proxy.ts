@@ -10,18 +10,33 @@ export default async function middleware(req: NextRequest) {
 
   const { pathname } = req.nextUrl;
 
-  const authRoutes = ["/dashboard"];
+  // Protected routes
+  const authRoutes = ["/dashboard","/studentdashboard"];
+
+  // Admin only routes
   const adminRoutes = ["/dashboard"];
 
+  // Login page url
+  const loginUrl = new URL("/login", req.url);
+
+  // -------------------------
+  // Protected Route Check
+  // -------------------------
   if (authRoutes.some((route) => pathname.startsWith(route))) {
     if (!token) {
-      return NextResponse.redirect(new URL("/login", req.url));
+      // user যে page এ যেতে চেয়েছিল সেটা save
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 
+  // -------------------------
+  // Admin Route Check
+  // -------------------------
   if (adminRoutes.some((route) => pathname.startsWith(route))) {
     if (!token || token.role !== "admin") {
-      return NextResponse.redirect(new URL("/login", req.url));
+      loginUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(loginUrl);
     }
   }
 
@@ -29,5 +44,6 @@ export default async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard", "/",],
+  matcher: [
+    "/dashboard", "/studentdashboard"],
 };

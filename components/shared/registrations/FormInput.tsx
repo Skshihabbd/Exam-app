@@ -1,9 +1,7 @@
-"use client"
-
 "use client";
 
-
 type FormInputProps = {
+  className?: string;
   label: string;
   icon: React.ReactNode;
   type?: string;
@@ -14,6 +12,7 @@ type FormInputProps = {
 };
 
 export function FormInput({
+  className,
   label,
   icon,
   type = "text",
@@ -26,16 +25,21 @@ export function FormInput({
     <div className="space-y-1 w-full">
       <label className="text-sm font-medium text-gray-700">{label}</label>
 
-      <div className={`flex items-center gap-2 border rounded-xl px-3 py-2 transition-all focus-within:ring-2 ${
-        error ? "border-red-500 ring-red-100" : "border-gray-200 ring-pink-100"
-      }`}>
+      <div
+        className={`flex items-center gap-2 border rounded-xl px-3 py-2 transition-all focus-within:ring-2 ${
+          error
+            ? "border-red-500 ring-red-100"
+            : "border-gray-200 ring-pink-100"
+        }`}
+      >
         <span className="text-gray-400">{icon}</span>
 
         <input
           type={type}
           value={value}
           onChange={onChange}
-          className="flex-1 bg-transparent outline-none text-gray-800 placeholder:text-gray-400"
+          className={`flex-1 bg-transparent min-w-0 outline-none text-gray-800
+           placeholder:text-gray-400 placeholder:truncate ${className}`}
           placeholder={`Enter your ${label.toLowerCase()}`}
         />
 
