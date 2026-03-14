@@ -212,15 +212,7 @@ const RegistrationPage = () => {
           </button>
         </form>
 
-        <p className="text-center text-sm text-gray-500 mt-6 uppercase tracking-wider font-medium">
-          Already have an account?{" "}
-          <a
-            href="/login"
-            className="text-red-600 font-black hover:underline"
-          >
-            Log in
-          </a>
-        </p>
+        
       </div>
     </main>
   );

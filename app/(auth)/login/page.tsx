@@ -26,7 +26,7 @@ const LoginPage = () => {
   };
 
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/";
+  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -143,36 +143,7 @@ const LoginPage = () => {
           </button>
         </form>
 
-        {/* Divider */}
-        <div className="relative my-8">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-gray-200"></div>
-          </div>
-          <div className="relative flex justify-center text-sm">
-            <span className="px-4 bg-white text-gray-400 uppercase tracking-widest text-xs font-semibold">
-              or continue with
-            </span>
-          </div>
-        </div>
-
-        {/* Social Login Section */}
-        <button
-          onClick={handleGoogleLogin}
-          className="w-full py-3 px-4 border-2 border-black rounded-xl flex items-center justify-center gap-3 text-black font-bold hover:bg-black hover:text-white transition-all active:scale-95 cursor-pointer"
-        >
-          <FcGoogle size={24} />
-          <span>GOOGLE</span>
-        </button>
-
-        <p className="text-center text-sm text-gray-500 mt-8">
-          Don&apos;t have an account?{" "}
-          <Link
-            className="text-red-600 font-bold hover:underline"
-            href="/registration"
-          >
-            CREATE ACCOUNT
-          </Link>
-        </p>
+        
       </div>
     </main>
   );
